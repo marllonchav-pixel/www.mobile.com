@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marllon - Meu Site</title>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            text-align: center;
+        }
+
+        header {
+            position: relative;
+            height: 100vh;
+            background: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTKdlKCrJk-wxvtsSgzjNcMdFgG6eS0WL7_-Ku-_N9lzAIktytBnjqXNKB6&s=10') no-repeat center center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            color: white;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.7);
+            animation: fadeIn 2s ease-in-out;
+            overflow: hidden;
+        }
+
+        header::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 0;
+        }
+
+        header h1 {
+            font-size: 5rem;
+            margin: 0;
+            animation: typing 3s steps(10) 1 forwards, slideDown 1.5s ease-out;
+            white-space: nowrap;
+            overflow: hidden;
+            border-right: .15em solid white;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        @keyframes slideDown {
+            from {transform: translateY(-50px); opacity: 0;}
+            to {transform: translateY(0); opacity: 1;}
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 12ch; }
+        }
+
+        main {
+            padding: 50px 20px;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        main p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 1s forwards;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        main h2 {
+            margin-top: 50px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 1s forwards;
+            animation-delay: 1s;
+        }
+
+        .share-btn {
+            margin-top: 30px;
+            padding: 12px 25px;
+            font-size: 1rem;
+            border: none;
+            background-color: #007BFF;
+            color: white;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .share-btn:hover {
+            background-color: #0056b3;
+            transform: scale(1.1) rotate(-5deg);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Barra de compartilhamento moderna */
+        .share-options {
+            position: absolute;
+            top: 70px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(0,0,0,0.9);
+            border-radius: 10px;
+            padding: 10px;
+            gap: 10px;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .share-options.show {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .share-options button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            font-size: 1rem;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .share-whatsapp { background-color: #25D366; }
+        .share-instagram { background-color: #C13584; }
+        .share-copy { background-color: #007BFF; }
+
+        .share-options button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        form {
+            margin-top: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 1s forwards;
+            animation-delay: 1.5s;
+        }
+
+        input, textarea, button[type="submit"] {
+            padding: 12px;
+            font-size: 1rem;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            width: 100%;
+        }
+
+        button[type="submit"] {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #218838;
+            transform: scale(1.05);
+        }
+
+        /* Seção PIX */
+        #pix {
+            padding: 50px 20px;
+            background-color: #f9f9f9;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 1s forwards;
+            animation-delay: 2s;
+        }
+
+        #pix h2 {
+            margin-bottom: 15px;
+        }
+
+        #pixKey {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        #pix button {
+            padding: 12px 25px;
+            border-radius: 50px;
+            border: none;
+            background-color: #4caf50;
+            color: white;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        #pix button:hover {
+            background-color: #43a047;
+            transform: scale(1.05);
+        }
+
+        #qrcode {
+            margin: auto;
+            width: 200px;
+            height: 200px;
+        }
+
+        footer {
+            padding: 20px;
+            background-color: #333;
+            color: white;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Marllon</h1>
+        <button class="share-btn" onclick="toggleShare()">Compartilhar</button>
+        <div class="share-options" id="shareOptions">
+            <button class="share-whatsapp" onclick="shareWhatsApp()">WhatsApp</button>
+            <button class="share-instagram" onclick="shareInstagram()">Instagram</button>
+            <button class="share-copy" onclick="copyLink()">Copiar Link</button>
+        </div>
+    </header>
+
+    <main>
+        <p>
+            Olá, eu me chamo Marllon e estou criando este site de teste pra eu aprender melhor como funciona esse mundo de códigos e taus kkkkkk. 
+            Espero que vocês me ajudem compartilhando esta página com amigos e com pessoas que estão iniciando no mundo do comércio independente, 
+            para que meu trabalho chegue até eles e, por meio de mim, possam divulgar seus produtos.
+        </p>
+
+        <h2>Envie uma mensagem pra mim</h2>
+        <form action="https://formspree.io/f/mblprbgo" method="POST">
+            <input type="text" name="name" placeholder="Seu nome" required>
+            <input type="email" name="email" placeholder="Seu email" required>
+            <textarea name="message" placeholder="Sua mensagem" rows="5" required></textarea>
+            <button type="submit">Enviar</button>
+        </form>
+
+        <!-- Seção PIX -->
+        <section id="pix">
+            <h2>Pague via PIX</h2>
+            <p>Use a chave PIX abaixo para enviar o valor:</p>
+            <p id="pixKey">38196552807</p>
+            <button onclick="copyPix()">Copiar chave PIX</button>
+            <div id="qrcode"></div>
+        </section>
+    </main>
+
+    <footer>
+        &copy; 2025 Marllon
+    </footer>
+
+    <!-- Biblioteca QR Code -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        const shareOptions = document.getElementById('shareOptions');
+
+        function toggleShare() {
+            shareOptions.classList.toggle('show');
+        }
+
+        function shareWhatsApp() {
+            const url = encodeURIComponent(window.location.href);
+            window.open(`https://wa.me/?text=${url}`, '_blank');
+        }
+
+        function shareInstagram() {
+            alert("O Instagram não permite compartilhamento direto de links via web. Você pode copiar o link e colar no Instagram.");
+        }
+
+        function copyLink() {
+            const url = window.location.href;
+            navigator.clipboard.writeText(url).then(() => {
+                alert("Link copiado!");
+            }).catch(() => {
+                alert("Não foi possível copiar o link.");
+            });
+        }
+
+        // PIX
+        var pixKey = "38196552807";
+        var qrcode = new QRCode(document.getElementById("qrcode"), {
+            text: pixKey,
+            width: 200,
+            height: 200
+        });
+
+        function copyPix() {
+            navigator.clipboard.writeText(pixKey).then(() => {
+                alert("Chave PIX copiada!");
+            }).catch(() => {
+                alert("Não foi possível copiar a chave.");
+            });
+        }
+
+        // Scroll suave para animações
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('main p, main h2, form, #pix').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
